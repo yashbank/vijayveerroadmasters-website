@@ -6,7 +6,7 @@ Each stage ends with the project owner's approval before the next one starts.
 - [x] Create the GitHub repo (public)
 - [x] Add these planning files
 - [x] Create the three branches
-- [x] Turn on branch rules
+- [ ] Turn on branch rules
 - [ ] Require automatic checks to pass (once they exist, stage 5)
 
 ## 1. Requirements
