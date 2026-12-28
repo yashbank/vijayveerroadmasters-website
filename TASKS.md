@@ -39,4 +39,4 @@ Target dates assume the client's six launch items (docs/01-requirements.md) arri
 ## 6. After launch
 - [ ] Short handover guide for the client
 - [ ] Monthly check of form, links, updates and Search Console
-- [ ] Remind the client to renew the domain
+- [ ] Extend the domain by 2 more years (3 in total) and turn on auto-renew
