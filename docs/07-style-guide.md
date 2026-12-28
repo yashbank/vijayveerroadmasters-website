@@ -1,20 +1,20 @@
 # 07. Style guide
 
-**Feeling:** a well-run fleet at dawn. Calm, precise, expensive, never flashy.
+**Feeling:** white vans on a wet road before sunrise. Calm, precise, expensive, never flashy.
 
 ## Colour
 | Name | Code | Use |
 |---|---|---|
 | Night | `#09182B` | Darkest backgrounds, footer |
 | Navy | `#10243F` | Main brand colour, headings |
-| Gold | `#D6AD67` | Main button, thin lines, small accents |
-| Bronze | `#7D5A22` | Gold-style text on light backgrounds |
+| Orange | `#F36F21` | Main button, thin lines, light trails |
+| Deep orange | `#B2450A` | Orange-style text on light backgrounds |
 | Paper | `#F6F4EF` | Light sections |
 | White | `#FFFFFF` | Cards, form |
 | Slate | `#55657A` | Secondary text |
 | Red | `#B3261E` | Form errors only |
 
-Gold text on white is too faint to read, so use Bronze there. Gold covers no more than about a tenth of any screen. All text pairs must reach a contrast of 4.5 or more.
+Orange text on white is too faint to read, so use Deep orange there. Words on orange buttons are Night, not white. Orange covers no more than about a tenth of any screen. The client may still choose red or green instead. All text pairs must reach a contrast of 4.5 or more.
 
 ## Type
 - Headings: **Archivo**, wide and bold, tight spacing.
@@ -23,29 +23,25 @@ Gold text on white is too faint to read, so use Bronze there. Gold covers no mor
 - Sentence case everywhere. No long lines in capitals.
 
 ## Signature idea
-A thin gold **route line** runs from "collection" to "delivery". It starts in the hero and ends at the quote form. It is used once, not on every section.
+The visitor drives. Scrolling moves the camera around a white van on a wet road, and orange light shows routes: on the road, in the showroom and across the UK map.
 
-## Two directions to compare
-| | A. Night Run | B. Route Sheet |
-|---|---|---|
-| Background | Dark navy | Light paper |
-| Photos | Full screen, dusk, headlights | Framed, daylight, close detail |
-| Mood | Powerful, cinematic | Precise, quietly luxurious |
-
-Yash picks one after seeing the hero and services sections of both.
+## 3D vans
+- White paint, black lower trim, navy and orange lettering, one thin orange line.
+- Small, large, extra large (Sprinter XLWB size) and Luton.
+- They carry the firm's mark, never a maker badge. Describe them as examples, not the real vans.
 
 ## Logo
-An SVG mark built from the two Vs, suggesting a road running ahead. Must work in one colour and at 16 px. Versions: full, mark only, light, dark. If the client has a logo, we use his.
+An SVG mark built from the two Vs, like two lanes of a road: the first orange, the second navy or white. Must work in one colour and at 16 px. Versions: full, mark only, light, dark. If the client has a logo, we use his.
 
 ## Photos and icons
-- Real vehicles first. Stock photos must be licensed, look British (right-hand drive, UK roads) and never be described as the firm's own fleet.
+- Our own 3D pictures first. Any later photo must be the client's or licensed.
 - Record every photo's source and licence in `docs/image-sources.md`.
 - Lucide icons, one line weight. No emoji.
 
 ## Layout and motion
 - Design at 390 px first, then 768 and 1440.
 - Tap targets at least 44 px. Corners 4 px, few shadows.
-- Motion: short fades and the route line drawing once. None if the device asks for less.
+- Motion follows the visitor's scrolling. Nothing flashes or moves faster than they do. Almost still if the device asks for less.
 
 ## Words
 Plain, confident British English. Say what is moved, where and how to book. No "world-class", "solutions for every journey" or claims we cannot prove.

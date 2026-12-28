@@ -1,9 +1,9 @@
 # Vijay Veer Roadmasters website
 
-Website for a UK road haulage, freight and courier firm in Stoke-on-Trent.
+Website for a UK van haulage, freight and courier firm based in Stoke-on-Trent. It covers the whole UK, 24 hours a day, 7 days a week.
 Live address (planned): vijayveerroadmasters.co.uk
 
-**Stage now: planning documents, waiting for approval.** No website code until they are approved.
+**Stage now: the 3D design is with the client for approval.** No website code until he says yes.
 
 | File | What it answers |
 |---|---|

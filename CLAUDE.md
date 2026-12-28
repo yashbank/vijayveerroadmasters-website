@@ -1,6 +1,6 @@
 # Rules for Claude Code
 
-Website for Vijay Veer Roadmasters, a UK haulage firm. Read `TASKS.md` first, then the document for the task in hand.
+Website for Vijay Veer Roadmasters, a UK van haulage and courier firm. Read `TASKS.md` first, then the document for the task in hand.
 
 ## Always
 - Work on a `feature/` branch from `develop`. Follow `docs/02-workflow.md`.
@@ -14,6 +14,7 @@ Website for Vijay Veer Roadmasters, a UK haulage firm. Read `TASKS.md` first, th
 ## Never
 - Invent facts, reviews, numbers, licences or insurance. List what is missing instead.
 - Commit secrets, client answers or customer enquiries. **This repo is public.**
+- Show lorries, or a maker badge on the 3D vans. The firm runs vans only.
 - Use a photo without recording its source and licence in `docs/image-sources.md`.
 - Push directly to `develop`, `staging` or `main`, or skip a step between them.
 

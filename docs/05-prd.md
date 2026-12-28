@@ -6,14 +6,15 @@ Each item is done only when its check passes on phone and desktop.
 | # | Section | What it does | Check |
 |---|---|---|---|
 | 1 | Header | Logo, menu, quote button | Menu opens, closes and works by keyboard |
-| 2 | Hero | Says what the firm does and where | Call and quote buttons visible without scrolling on a phone |
-| 3 | Services | Only services the client confirmed | Each one leads to the quote form |
-| 4 | Fleet | Vehicle types and sizes | No vehicle or number the client has not confirmed |
-| 5 | About | Who they are; licence and insurance if confirmed | Every claim matches a client answer |
-| 6 | Coverage | Areas served | Matches the client's answer |
-| 7 | Quote form | Sends an enquiry | See below |
-| 8 | Contact | Phone, email, hours | Links open the phone and email apps |
-| 9 | Footer | Registered name, number, office, place of registration, privacy link | Matches Companies House exactly |
+| 2 | Hero | "From anywhere to anywhere in the UK", two postcode boxes; the Sprinter XLWB moves as people scroll | Quote button visible without scrolling on a phone |
+| 3 | Services | Haulage, freight, courier, logistics; each has its own 3D scene | Each one leads to the quote form with the service chosen |
+| 4 | Vans | Small, large, extra large and Luton; turn each one by hand | Works by mouse, touch and keyboard; only confirmed sizes are shown |
+| 5 | Film | Short silent clip of the vans | Has a still picture; does not play if motion is turned off |
+| 6 | Map | 3D UK map with blinking postcode areas; two postcodes draw a route | Every UK postcode area is found; wrong text does no harm |
+| 7 | About | Who they are, hours, vans, area | Every claim matches a client answer |
+| 8 | Quote form | Sends an enquiry | See below |
+| 9 | Contact | Phone, email, hours | Links open the phone and email apps |
+| 10 | Footer | Registered name, number, office, place of registration, privacy link | Matches Companies House exactly |
 
 **Also:** a call button that stays on screen on phones without covering the form, a privacy page, and a 404 page with a way home.
 
@@ -37,7 +38,9 @@ Each item is done only when its check passes on phone and desktop.
 | Accessibility | WCAG 2.2 AA; no axe errors; works by keyboard |
 | Screens | No sideways scrolling from 320 px to 1920 px wide |
 | Browsers | Current Chrome, Safari, Edge and Firefox |
-| Motion | Turned off when the visitor's device asks for less |
+| Motion | Almost still when the visitor's device asks for less |
+| 3D | Smooth on a mid-range phone; loads after the words are readable |
+| Without 3D | Still pictures; every word and the form still work |
 | Search | Every item in [08 SEO](08-seo.md) marked "launch" |
 
 ## Later, if wanted

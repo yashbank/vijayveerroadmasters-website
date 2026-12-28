@@ -1,34 +1,36 @@
 # Task list
 
-Target dates assume the client's six launch items (docs/01-requirements.md) arrive by 29 December.
+The build starts when the client approves the design. 1 January 2027 was the target; a late answer moves the launch, because quality and correct company details come first.
 
-## 1. Plan (28 to 29 December)
+## 1. Plan
 - [x] Create the public repo and three branches
 - [x] Write the planning documents
-- [ ] **Yash approves the documents**
 - [ ] Turn on branch rules for `develop`, `staging` and `main`
-- [ ] Collect the client's answers, logo and photos
+- [ ] Collect the client's last answers (docs/01-requirements.md)
 
-## 2. Design (29 December)
+## 2. Design
+- [x] First design; the client liked the base
+- [x] 3D design: white vans, orange, UK map, short film
+- [x] Logo, colours, fonts, patterns and 3D files
+- [ ] **Client approves the design**
+
+## 3. Build
 - [ ] Set up the website project and automatic checks
-- [ ] Build the hero and services in two directions
-- [ ] Draw the logo, if the client has none
-- [ ] **Yash picks a direction**
-
-## 3. Build (30 December)
-- [ ] Header, hero, services, fleet
+- [ ] Move the 3D scenes into the project, with still pictures for old devices
+- [ ] Header, hero, services, vans
 - [ ] About, coverage, contact, footer
 - [ ] Quote form and email sending
 - [ ] Privacy page and 404 page
 - [ ] Launch items from docs/08-seo.md
 
-## 4. Test (31 December)
+## 4. Test
 - [ ] Browser tests on phone and desktop
+- [ ] Real phones: one older Android and one iPhone
 - [ ] Accessibility, speed and link preview
 - [ ] Move to `staging` and send the link to the client
 - [ ] **Client and Yash approve staging**
 
-## 5. Launch (1 January)
+## 5. Launch
 - [ ] Save a copy of the current GoDaddy records
 - [ ] Merge to `main` and connect the domain
 - [ ] Check HTTPS and forwarding

@@ -4,17 +4,17 @@
 | Search | Target | Expected time |
 |---|---|---|
 | "Vijay Veer Roadmasters" and close spellings | First result | Days to a few weeks after launch |
-| "haulage Stoke-on-Trent" and similar | Steady climb | Months, and it depends on reviews and competitors |
+| "courier Stoke-on-Trent", "van haulage UK" and similar | Steady climb | Months, and it depends on reviews and competitors |
 
 Nobody can guarantee a Google position. The company name is distinctive, which makes the first target achievable.
 
 ## On the website (launch)
 - [ ] Company name in the page title, main heading area, footer and link preview
-- [ ] Title and description written for people, mentioning haulage and Stoke-on-Trent
+- [ ] Title and description written for people, mentioning van haulage, courier, the UK and Stoke-on-Trent
 - [ ] Business data for Google: name, other spellings, phone, area, logo
 - [ ] One main address, with `www` and `http` forwarding to it
 - [ ] Sitemap and robots file; development and staging hidden from Google
-- [ ] Real text for services, vehicles and areas, not text inside images
+- [ ] Real text for services, vans and areas, never only inside the 3D
 - [ ] Photo descriptions, fast loading, phone-friendly layout
 - [ ] Link preview image and favicon
 
