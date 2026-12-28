@@ -1,34 +1,43 @@
-# Requirements: questions
+# 01. Requirements
 
-**Do not write answers in this file: the repo is public.** Answer in the project chat; "don't know" is fine. Questions in **bold** block the next stage.
+**This repo is public.** Never write the client's answers here. They are kept in the private project chat.
 
-## A. Company and legal
-1. **Exact registered company name?** The draft and logo text differ.
-2. **Company number and registered office address?**
-3. VAT number, if registered?
-4. Operator licence number, if the firm holds one?
-5. Goods in transit and public liability insurance: can we mention them, and for how much?
+## Decided
+- Goal: more calls and quote requests from businesses.
+- One main page, plus a privacy page and a 404 page.
+- Quote requests go to the client by email. No database, login, blog or CMS.
+- Navy and gold as the starting colours.
+- Launch target: 1 January 2027.
 
-## B. Business
-6. **Main goal of the site?** Suggested: more quote requests and calls.
-7. **Who are the best customers?** For example manufacturers, retailers, other hauliers.
-8. **Which services does the firm really offer today?** The draft lists haulage, freight, courier, logistics support, nationwide and business transport.
-9. Which vehicles, how many, and what is the largest load?
-10. Which areas and opening hours?
-11. Two or three competitor websites, and what you like or dislike?
+## Needed from the client
 
-## C. Website
-12. **One page, or separate pages per service?** Suggested: a few pages, because they are easier to find on Google.
-13. **Where should quote requests go?** Suggested: the firm's Gmail, plus a confirmation to the customer.
-14. WhatsApp button? Any other languages?
-15. Who will update the site after launch, and how often?
+**Blocks launch**
+1. Exact registered company name, as on Companies House. The draft's spelling may be wrong.
+2. Company number and registered office address.
+3. Phone number and enquiry email, both confirmed.
+4. Services the firm really offers today.
+5. GoDaddy delegate access to the domain. Never the password.
+6. How long the firm keeps customer enquiries (for the privacy page).
 
-## D. Brand and content
-16. **Is there a logo, or do we design one?**
-17. Keep navy and gold from the draft, or change?
-18. Real photos of vehicles, drivers and yard?
-19. Any customer reviews we have permission to use?
+**Needed for the design**
 
-## E. Delivery
-20. **Launch date and monthly budget?**
-21. Can the client give you delegate access to the GoDaddy domain? Please don't share the password.
+7. Logo, if there is one.
+8. Real photos of vehicles, drivers or yard.
+9. Vehicle types, sizes and numbers, and the largest load.
+
+**Makes the site stronger**
+
+10. Operator licence number, if the firm holds one.
+11. Insurance types and cover amounts, if we may mention them.
+12. Opening hours and areas covered.
+13. VAT number, if registered.
+14. Customer reviews, with written permission to use them.
+15. WhatsApp number, if customers may use it.
+
+**For the client to check himself**
+
+16. Whether the firm must pay the ICO data protection fee.
+17. Whether customers ever visit the address. This decides if Google shows it.
+
+## If an answer is late
+Leave that item off the site. Do not guess, and do not publish placeholder text. Items 1 to 6 must be answered before launch.

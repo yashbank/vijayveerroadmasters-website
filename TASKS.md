@@ -1,52 +1,42 @@
 # Task list
 
-Each stage ends with the project owner's approval before the next one starts.
+Target dates assume the client's six launch items (docs/01-requirements.md) arrive by 29 December.
 
-## 0. Setup
-- [x] Create the GitHub repo (public)
-- [x] Add these planning files
-- [x] Create the three branches
-- [ ] Turn on branch rules
-- [ ] Require automatic checks to pass (once they exist, stage 5)
+## 1. Plan (28 to 29 December)
+- [x] Create the public repo and three branches
+- [x] Write the planning documents
+- [ ] **Yash approves the documents**
+- [ ] Turn on branch rules for `develop`, `staging` and `main`
+- [ ] Collect the client's answers, logo and photos
 
-## 1. Requirements
-- [ ] Answer the questions in docs/01-requirements.md
-- [ ] Collect legal details, logo and vehicle photos
-- [ ] Approve requirements
+## 2. Design (29 December)
+- [ ] Set up the website project and automatic checks
+- [ ] Build the hero and services in two directions
+- [ ] Draw the logo, if the client has none
+- [ ] **Yash picks a direction**
 
-## 2. BRD and PRD
-- [ ] BRD: business goals, audience, what success looks like
-- [ ] PRD: pages, features, and how we check each one works
-- [ ] Approve both
+## 3. Build (30 December)
+- [ ] Header, hero, services, fleet
+- [ ] About, coverage, contact, footer
+- [ ] Quote form and email sending
+- [ ] Privacy page and 404 page
+- [ ] Launch items from docs/08-seo.md
 
-## 3. Brand and design
-- [ ] Logo, colours and fonts
-- [ ] Final wording for every page
-- [ ] Phone and desktop designs
-- [ ] Approve designs
+## 4. Test (31 December)
+- [ ] Browser tests on phone and desktop
+- [ ] Accessibility, speed and link preview
+- [ ] Move to `staging` and send the link to the client
+- [ ] **Client and Yash approve staging**
 
-## 4. Architecture
-- [ ] Choose framework, hosting and form delivery
-- [ ] Write the architecture file and test plan
-- [ ] Write project instructions for Claude Code (CLAUDE.md)
-- [ ] Approve; choose between building here and in VS Code
+## 5. Launch (1 January)
+- [ ] Save a copy of the current GoDaddy records
+- [ ] Merge to `main` and connect the domain
+- [ ] Check HTTPS and forwarding
+- [ ] Send one real test enquiry; client confirms it arrived
+- [ ] Search Console and sitemap
+- [ ] Client starts Google Business Profile verification
 
-## 5. Build
-- [ ] Project setup and CI/CD
-- [ ] Pages, then quote form
-- [ ] Privacy notice and company details
-
-## 6. Test
-- [ ] Automated browser tests, phone and desktop
-- [ ] Accessibility, speed and search checks
-- [ ] Client approves the staging site
-
-## 7. Launch
-- [ ] Connect the GoDaddy domain
-- [ ] Send a real test enquiry
-- [ ] Set up Google Business Profile and Search Console
-
-## 8. Maintain
-- [ ] Short handover guide
-- [ ] Monthly check of form, updates and links
-- [ ] Renew the domain before it expires
+## 6. After launch
+- [ ] Short handover guide for the client
+- [ ] Monthly check of form, links, updates and Search Console
+- [ ] Remind the client to renew the domain

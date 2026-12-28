@@ -1,17 +1,23 @@
-# Tools (proposed)
+# 03. Tools
 
-One main tool per job, so there is less to maintain. Prices and licences are checked before each is adopted.
+One tool per job. Exact versions are pinned when the project is set up.
 
-| Job | Proposed | Notes |
+| Job | Tool | Why |
 |---|---|---|
-| Tasks | GitHub Issues and Projects | Sits beside the code |
-| Design | Figma | Already connected |
-| Logo | Drawn as SVG, refined in Figma | Logo generators for ideas only; check usage rights |
-| Components | 21st.dev, React Bits | Pick a few pieces, not a whole kit |
-| Animation | Motion | Light use, so phones stay fast |
-| Browser tests | Playwright | Phone and desktop |
-| Speed and accessibility | Lighthouse, axe | Run on each pull request |
-| Hosting | Cloudflare Pages | Vercel's free plan is for non-commercial use only, so this site would need its paid plan |
-| Build | Claude Code, here or in VS Code | Same repo either way |
+| Website | Next.js, TypeScript | Fast pages that Google can read easily |
+| Styling | Tailwind CSS | Colours and spacing kept in one place |
+| Motion | Motion | Small, subtle effects only |
+| Icons | Lucide | One consistent set, no emoji |
+| Hosting | Vercel | Gives every branch its own link |
+| Form email | Resend | Free plan is enough for this site |
+| Form validation | Zod | Same rules in the browser and on the server |
+| Browser tests | Playwright | Checks phone and desktop |
+| Accessibility tests | axe | Runs inside the browser tests |
+| Speed | Lighthouse | Run on staging before launch |
+| Automatic checks | GitHub Actions | Run on every pull request |
+| Domain | GoDaddy | Client's account; we only add records |
+| Search | Google Search Console, Business Profile | See [08 SEO](08-seo.md) |
 
-Framework and form service are chosen in stage 4, after the requirements.
+**Not needed:** database, file storage, CMS, login system, paid design kits.
+
+**Borrowed components:** a few pieces from 21st.dev or React Bits at most. Check each licence, and restyle to match the style guide.
