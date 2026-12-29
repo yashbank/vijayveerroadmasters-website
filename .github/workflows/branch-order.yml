@@ -1,0 +1,33 @@
+name: branch-order
+
+# Changes must travel feature -> develop -> staging -> main.
+on:
+  pull_request:
+    branches: [develop, staging, main]
+    types: [opened, reopened, synchronize, edited]
+
+permissions: {}
+
+jobs:
+  branch-order:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check where this pull request comes from
+        env:
+          BASE: ${{ github.base_ref }}
+          HEAD: ${{ github.head_ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          case "$BASE" in
+            staging) need=develop ;;
+            main) need=staging ;;
+            *) echo "OK: $BASE accepts any branch."; exit 0 ;;
+          esac
+          if [ "$HEAD" = "$need" ] && [ "$HEAD_REPO" = "$REPO" ]; then
+            echo "OK: $HEAD to $BASE."
+          else
+            echo "::error::$BASE only accepts pull requests from $need."
+            exit 1
+          fi
