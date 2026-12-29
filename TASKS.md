@@ -12,7 +12,7 @@ Yash started the build on 29 December with everything already confirmed. The cli
 - [x] First design; the client liked the base
 - [x] 3D design: white vans, orange, UK map, short film
 - [x] Logo, colours, fonts, patterns and 3D files
-- [ ] **Client approves the design**
+- [x] **Client approves the design**
 
 ## 3. Build
 - [x] Set up the website project and automatic checks
@@ -20,18 +20,19 @@ Yash started the build on 29 December with everything already confirmed. The cli
 - [x] Header, hero, services, vans
 - [x] About, coverage, contact, footer
 - [x] Quote form
-- [ ] Email sending: add the Resend settings in Vercel
+- [x] Email sending: Resend settings in Vercel; enquiries go to Yash until the client has a mailbox
 - [x] Privacy page and 404 page
 - [x] Launch items from docs/08-seo.md that live in the code
 - [ ] Client's changes to the design, services and van sizes
-- [ ] How long enquiries are kept, and the client reads the privacy notice
+- [x] Privacy notice says enquiries are kept only as long as needed
+- [ ] Client's mailbox: verify the domain in Resend, change `ENQUIRY_TO` and `ENQUIRY_FROM`, then remove the developer line from the privacy notice
 
 ## 4. Test
 - [x] Browser tests on phone and desktop
 - [ ] Real phones: one older Android and one iPhone
 - [ ] Accessibility, speed and link preview
 - [ ] Move to `staging` and send the link to the client
-- [ ] **Client and Yash approve staging**
+- [x] **Client and Yash approve going live**
 
 ## 5. Launch
 - [ ] Save a copy of the current GoDaddy records

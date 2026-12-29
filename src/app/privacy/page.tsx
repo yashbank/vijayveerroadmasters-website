@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { SimplePage } from "@/components/simple-page";
-import { enquiriesKeptFor, site } from "@/content/site";
+import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Privacy notice",
@@ -50,6 +50,7 @@ export default function Privacy() {
             <li>Vercel hosts this website.</li>
             <li>Resend delivers the enquiry email.</li>
             <li>Google provides our mailbox (Gmail).</li>
+            <li>Our website developer receives enquiries and passes them on to us.</li>
           </ul>
           <p>
             These companies may handle details outside the UK. They use the safeguards that UK data protection law asks
@@ -58,8 +59,8 @@ export default function Privacy() {
 
           <h2>How long we keep it</h2>
           <p>
-            We keep enquiries for {enquiriesKeptFor ?? "[time to be confirmed]"}, unless you become a customer and the
-            law asks us to keep records for longer.
+            We keep your enquiry only for as long as we need it to answer you and do the job. Then we delete it. If you
+            become a customer, the law may ask us to keep some records for longer.
           </p>
 
           <h2>Your rights</h2>
