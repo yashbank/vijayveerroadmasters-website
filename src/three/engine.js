@@ -1106,8 +1106,14 @@ float fog=1.-exp(-pow(D/210.,1.6));vec3 fc=mix(skyc*1.1,vec3(.004,.008,.018),dim
     r.render(Q, cam);
     r.setClearColor(0, 1);
   }
+  // Resizing empties the canvas, so it happens right before a frame is drawn, never after.
+  let resized = false;
   function frame(now) {
     if (dead) return;
+    if (resized) {
+      resized = false;
+      size();
+    }
     raf = win.requestAnimationFrame(frame);
     let dt = Math.min(0.05, (now - last) / 1000);
     last = now;
@@ -1121,14 +1127,14 @@ float fog=1.-exp(-pow(D/210.,1.6));vec3 fc=mix(skyc*1.1,vec3(.004,.008,.018),dim
         const f = slow / 45;
         if (f > 0.03 && q > 0.55) {
           q *= 0.8;
-          size();
+          resized = true;
         }
         frames = 0;
         slow = 0;
       }
     }
   }
-  const ro = new ResizeObserver(size);
+  const ro = new ResizeObserver(() => (resized = true));
   ro.observe(canvas);
   // drag to turn
   const stage = root.querySelector("[data-stage=showroom]"),
