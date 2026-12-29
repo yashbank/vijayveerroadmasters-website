@@ -91,12 +91,5 @@ export const vans: Van[] = [
   },
 ];
 
-/** How long enquiries are kept, for the privacy notice. Example: "12 months". */
-export const enquiriesKeptFor: string | null = null;
-
 /** The live build stops while anything is listed here. See scripts/check-facts.ts. */
-export const waitingFor: string[] = [
-  "The client's yes to the design and logo",
-  "The client's yes to the four services",
-  ...(enquiriesKeptFor ? [] : ["How long enquiries are kept (enquiriesKeptFor)"]),
-];
+export const waitingFor: string[] = [];
