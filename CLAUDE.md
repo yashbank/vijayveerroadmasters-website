@@ -1,6 +1,6 @@
 # Rules for Claude Code
 
-Website for Vijay Veer Roadmasters, a UK van haulage and courier firm. Read `TASKS.md` first, then the document for the task in hand.
+Website for Vijay Veer Roadmaster, a UK van haulage and courier firm. Read `TASKS.md` first, then the document for the task in hand.
 
 ## Always
 - Work on a `feature/` branch from `develop`. Follow `docs/02-workflow.md`.

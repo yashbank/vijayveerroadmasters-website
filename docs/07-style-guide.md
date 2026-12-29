@@ -14,7 +14,7 @@
 | Slate | `#55657A` | Secondary text |
 | Red | `#B3261E` | Form errors only |
 
-Orange text on white is too faint to read, so use Deep orange there. Words on orange buttons are Night, not white. Orange covers no more than about a tenth of any screen. The client may still choose red or green instead. All text pairs must reach a contrast of 4.5 or more.
+Orange text on white is too faint to read, so use Deep orange there. Words on orange buttons are Night, not white. Orange covers no more than about a tenth of any screen. All text pairs must reach a contrast of 4.5 or more.
 
 ## Type
 - Headings: **Archivo**, wide and bold, tight spacing.

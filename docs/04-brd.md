@@ -1,7 +1,7 @@
 # 04. Business requirements (BRD)
 
 ## Why
-Vijay Veer Roadmasters is a van haulage, freight and courier firm based in Stoke-on-Trent, working across the UK at any hour. It needs a website that makes a new business customer confident enough to call or ask for a quote.
+Vijay Veer Roadmaster is a van haulage, freight and courier firm based in Stoke-on-Trent, working across the UK at any hour. It needs a website that makes a new business customer confident enough to call or ask for a quote.
 
 The current draft is not good enough. It uses emoji icons and stock photos and looks like a template. Its form only opens the visitor's email app, so an enquiry can be lost without anyone knowing.
 
@@ -39,5 +39,5 @@ Online payment, booking, live tracking, customer login, blog, other languages, s
 | Client details arrive late | Build with them left out; the six launch items decide the date |
 | No real photos | Our own 3D vans, described as examples |
 | 3D is slow on older phones | Lighter 3D on phones, still pictures on very old devices, tests on real phones |
-| Company name is spelled in different ways | Confirm it once and use it everywhere |
+| Company name is spelled in different ways | "Roadmaster" everywhere; only the web address and email keep the "s" |
 | Client expects first place on Google on day one | Explain the timing now; see [08 SEO](08-seo.md) |

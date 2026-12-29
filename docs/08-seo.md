@@ -3,7 +3,7 @@
 ## What is realistic
 | Search | Target | Expected time |
 |---|---|---|
-| "Vijay Veer Roadmasters" and close spellings | First result | Days to a few weeks after launch |
+| "Vijay Veer Roadmaster" and "Roadmasters" | First result | Days to a few weeks after launch |
 | "courier Stoke-on-Trent", "van haulage UK" and similar | Steady climb | Months, and it depends on reviews and competitors |
 
 Nobody can guarantee a Google position. The company name is distinctive, which makes the first target achievable.
@@ -34,5 +34,5 @@ Nobody can guarantee a Google position. The company name is distinctive, which m
 ## Never
 Fake reviews, bought links, hidden text, or copied pages for every town. Google can penalise the site for these.
 
-## Biggest risk
-The name is spelled "Roadmaster" in some places and "Roadmasters" in others. Agree on one public name first, then list the other spelling as an alternative in Google's business data.
+## Two spellings
+The registered name and the logo say "Vijay Veer Roadmaster". The web address and email say "roadmasters". Use "Vijay Veer Roadmaster" in all text, and give Google the other spelling as an alternative name.
