@@ -36,7 +36,7 @@ An SVG mark built from the two Vs, like two lanes of a road: the first orange, t
 ## Photos and icons
 - Our own 3D pictures first. Any later photo must be the client's or licensed.
 - Record every photo's source and licence in `docs/image-sources.md`.
-- Lucide icons, one line weight. No emoji.
+- A few simple icons, one line weight. No emoji.
 
 ## Layout and motion
 - Design at 390 px first, then 768 and 1440.

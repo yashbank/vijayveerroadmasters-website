@@ -3,7 +3,19 @@
 Website for a UK van haulage, freight and courier firm based in Stoke-on-Trent. It covers the whole UK, 24 hours a day, 7 days a week.
 Live address (planned): vijayveerroadmasters.co.uk
 
-**Stage now: the 3D design is with the client for approval.** No website code until he says yes.
+**Stage now: the website is built on `develop` from the design the client is reviewing.** The live build stays locked until the open facts in `src/content/site.ts` are settled.
+
+## Run it
+
+```
+npm install
+cp .env.example .env.local
+npm run dev
+```
+
+Open http://localhost:3000. Before a pull request: `npm run format`, `npm run lint`, `npm run types`, `npm run build`, `npm test`.
+
+## Documents
 
 | File | What it answers |
 |---|---|
