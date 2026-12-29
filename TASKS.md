@@ -1,6 +1,6 @@
 # Task list
 
-The build starts when the client approves the design. 1 January 2027 was the target; a late answer moves the launch, because quality and correct company details come first.
+Yash started the build on 29 December with everything already confirmed. The client's changes are added when he replies. 1 January 2027 was the target; a late answer moves the launch, because quality and correct company details come first.
 
 ## 1. Plan
 - [x] Create the public repo and three branches
@@ -15,16 +15,19 @@ The build starts when the client approves the design. 1 January 2027 was the tar
 - [ ] **Client approves the design**
 
 ## 3. Build
-- [ ] Set up the website project and automatic checks
-- [ ] Move the 3D scenes into the project, with still pictures for old devices
-- [ ] Header, hero, services, vans
-- [ ] About, coverage, contact, footer
-- [ ] Quote form and email sending
-- [ ] Privacy page and 404 page
-- [ ] Launch items from docs/08-seo.md
+- [x] Set up the website project and automatic checks
+- [x] Move the 3D scenes into the project, with still pictures for old devices
+- [x] Header, hero, services, vans
+- [x] About, coverage, contact, footer
+- [x] Quote form
+- [ ] Email sending: add the Resend settings in Vercel
+- [x] Privacy page and 404 page
+- [x] Launch items from docs/08-seo.md that live in the code
+- [ ] Client's changes to the design, services and van sizes
+- [ ] How long enquiries are kept, and the client reads the privacy notice
 
 ## 4. Test
-- [ ] Browser tests on phone and desktop
+- [x] Browser tests on phone and desktop
 - [ ] Real phones: one older Android and one iPhone
 - [ ] Accessibility, speed and link preview
 - [ ] Move to `staging` and send the link to the client

@@ -1,0 +1,260 @@
+@import "tailwindcss";
+
+@theme {
+  --color-night: #09182b;
+  --color-navy: #10243f;
+  --color-orange: #f36f21;
+  --color-orange-light: #ff8f4d;
+  --color-orange-pale: #ffb27f;
+  --color-orange-deep: #b2450a;
+  --color-mist: #c9d4e1;
+  --color-slate: #55657a;
+  --color-ink: #17263a;
+  --color-line: #2e4560;
+  --color-edge: #8593a5;
+  --color-error: #b3261e;
+  --font-text: var(--font-instrument), Arial, sans-serif;
+  --font-head: var(--font-archivo), "Arial Black", Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 78px;
+    background: var(--color-night);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-text);
+    font-size: 17px;
+    line-height: 1.6;
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-orange);
+    outline-offset: 3px;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .display {
+    font-family: var(--font-head);
+    font-stretch: 118%;
+    font-weight: 700;
+    letter-spacing: -0.022em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: 24px;
+  }
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    padding-inline: 28px;
+    border-radius: 4px;
+    background: var(--color-orange);
+    color: var(--color-night);
+    font-size: 18px;
+    font-weight: 700;
+    transition: background 0.2s;
+  }
+  .button:hover {
+    background: var(--color-orange-light);
+  }
+  .button:disabled {
+    opacity: 0.7;
+    cursor: progress;
+  }
+  .dark-control {
+    border: 1px solid #5b6f88;
+    border-radius: 4px;
+    background: rgb(16 36 63 / 0.8);
+    color: #fff;
+    font-weight: 700;
+    font-size: 16px;
+    transition: background 0.2s;
+  }
+  .dark-control:hover {
+    background: #1d3a60;
+  }
+  .dark-control[aria-pressed="true"] {
+    border-color: var(--color-orange);
+    background: var(--color-orange);
+    color: var(--color-night);
+  }
+  .field {
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 14px;
+    border: 1px solid var(--color-edge);
+    border-radius: 4px;
+    background: #fff;
+    color: var(--color-ink);
+    font-size: 17px;
+  }
+  .field[aria-invalid="true"] {
+    border: 2px solid var(--color-error);
+  }
+
+  [data-sec] {
+    scroll-margin-top: -78px;
+  }
+
+  /* Still page: every scene is a picture with its words on top.
+     This is what people see without JavaScript or with reduced motion. */
+  .scene-layer,
+  .only-live,
+  .only-3d {
+    display: none;
+  }
+  .stage {
+    position: relative;
+    height: min(100svh, 900px);
+    min-height: 680px;
+    overflow: hidden;
+  }
+  .services {
+    height: auto;
+    min-height: 0;
+  }
+  .pane {
+    position: relative;
+    height: 640px;
+    overflow: hidden;
+  }
+  .still {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .scrim {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgb(7 18 34 / 0.78), rgb(7 18 34 / 0.3) 38%, transparent 60%);
+  }
+  .caption {
+    position: absolute;
+    left: max(24px, calc(50% - 596px));
+    bottom: 84px;
+    max-width: 430px;
+  }
+
+  /* Moving page: one canvas stays behind while the sections scroll over it. */
+  .live .scene-layer {
+    display: block;
+    position: sticky;
+    top: 0;
+    height: 100lvh;
+    margin-bottom: -100lvh;
+    opacity: 0;
+    transition: opacity 0.7s;
+  }
+  .live .only-live {
+    display: block;
+  }
+  .live .stage,
+  .live .services {
+    position: sticky;
+    top: 0;
+    height: 100lvh;
+    min-height: 0;
+  }
+  .live [data-sec="hero"] {
+    height: 360vh;
+  }
+  .live [data-sec="services"] {
+    height: 520vh;
+  }
+  .live [data-sec="showroom"] {
+    height: 190vh;
+  }
+  .live [data-sec="map"] {
+    height: 240vh;
+  }
+  .live .pane {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    pointer-events: none;
+  }
+  .live .pane a {
+    pointer-events: auto;
+  }
+  .live .pane:not(:first-of-type) .scrim {
+    display: none;
+  }
+  .live [data-r]:not([data-first]) {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .live .still {
+    transition: opacity 0.7s;
+  }
+  .live [data-phase="ready"] .scene-layer {
+    opacity: 1;
+  }
+  .live [data-phase="ready"] .still {
+    opacity: 0;
+  }
+  .live [data-phase="ready"] .only-3d {
+    display: block;
+  }
+  .live [data-phase="ready"] [data-stage] {
+    cursor: grab;
+  }
+  .size-label {
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .cue {
+    animation: cue 1.6s infinite;
+  }
+
+  @media (max-width: 820px) {
+    .scrim {
+      background: linear-gradient(0deg, rgb(7 18 34 / 0.88), rgb(7 18 34 / 0.3) 45%, transparent 62%);
+    }
+    .scrim-top {
+      background: linear-gradient(180deg, rgb(7 18 34 / 0.85), rgb(7 18 34 / 0.38) 55%, transparent 75%);
+    }
+    .caption {
+      right: 24px;
+      bottom: 104px;
+      max-width: none;
+    }
+    .live .caption {
+      bottom: 168px;
+    }
+  }
+}
+
+@keyframes cue {
+  50% {
+    transform: translateY(9px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
