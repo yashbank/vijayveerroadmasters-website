@@ -1,34 +1,46 @@
-# Requirements: questions
+# 01. Requirements
 
-**Do not write answers in this file: the repo is public.** Answer in the project chat; "don't know" is fine. Questions in **bold** block the next stage.
+**This repo is public.** Never write the client's answers here. They are kept in the private project chat.
 
-## A. Company and legal
-1. **Exact registered company name?** The draft and logo text differ.
-2. **Company number and registered office address?**
-3. VAT number, if registered?
-4. Operator licence number, if the firm holds one?
-5. Goods in transit and public liability insurance: can we mention them, and for how much?
+## Decided
+- Goal: more calls and quote requests from businesses.
+- One main page, plus a privacy page and a 404 page.
+- Quote requests go to the client by email. No database, login, blog or CMS.
+- Navy, white and orange.
+- White vans only, no lorries: small, large, extra large (Mercedes-Benz Sprinter XLWB) and Luton.
+- Open 24 hours a day, 7 days a week. Any UK postcode to any UK postcode.
+- 3D vans, a 3D UK map, a short film and scroll animation.
+- Launch: as soon as the design is approved and items 1 to 6 are answered.
 
-## B. Business
-6. **Main goal of the site?** Suggested: more quote requests and calls.
-7. **Who are the best customers?** For example manufacturers, retailers, other hauliers.
-8. **Which services does the firm really offer today?** The draft lists haulage, freight, courier, logistics support, nationwide and business transport.
-9. Which vehicles, how many, and what is the largest load?
-10. Which areas and opening hours?
-11. Two or three competitor websites, and what you like or dislike?
+## Needed from the client
 
-## C. Website
-12. **One page, or separate pages per service?** Suggested: a few pages, because they are easier to find on Google.
-13. **Where should quote requests go?** Suggested: the firm's Gmail, plus a confirmation to the customer.
-14. WhatsApp button? Any other languages?
-15. Who will update the site after launch, and how often?
+**Blocks launch**
+1. Answered: registered name.
+2. Answered: company number and registered office.
+3. Answered: phone number and enquiry email.
+4. A yes to the four services shown in the design.
+5. GoDaddy delegate access to the domain. Never the password.
+6. How long the firm keeps customer enquiries (for the privacy page).
 
-## D. Brand and content
-16. **Is there a logo, or do we design one?**
-17. Keep navy and gold from the draft, or change?
-18. Real photos of vehicles, drivers and yard?
-19. Any customer reviews we have permission to use?
+**Needed for the design**
 
-## E. Delivery
-20. **Launch date and monthly budget?**
-21. Can the client give you delegate access to the GoDaddy domain? Please don't share the password.
+7. A yes to the logo.
+8. Real photos, if the client ever wants them. The 3D vans do the job for now.
+9. Make, length, height and load of each van.
+
+**Makes the site stronger**
+
+10. Answered: van weights. No operator licence is shown on the site.
+11. Answered: nothing about insurance is shown.
+12. Answered: hours and area.
+13. VAT number, if registered.
+14. Customer reviews, with written permission to use them.
+15. WhatsApp number, if customers may use it.
+
+**For the client to check himself**
+
+16. Whether the firm must pay the ICO data protection fee.
+17. Whether customers ever visit the address. This decides if Google shows it.
+
+## If an answer is late
+Leave that item off the site. Do not guess, and do not publish placeholder text. Items 1 to 6 must all be answered before launch. Still open: 4, 5 and 6.
