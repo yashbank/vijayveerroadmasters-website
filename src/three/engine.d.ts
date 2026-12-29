@@ -1,3 +1,4 @@
+import type { Files } from "./files";
 import type { Scroll } from "./scroll";
 
 export type VanId = "small" | "large" | "van" | "luton";
@@ -14,6 +15,7 @@ export function mount(options: {
   root: HTMLElement;
   canvas: HTMLCanvasElement;
   scroll: Scroll;
+  files: Files;
   van: VanId;
   /** Vans whose confirmed size may be drawn. */
   measured: VanId[];

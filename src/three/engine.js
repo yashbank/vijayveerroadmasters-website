@@ -19,30 +19,12 @@ const NOISE = `float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){return vn(p)*.5+vn(p*2.1+7.)*.27+vn(p*4.3+3.)*.15+vn(p*8.7)*.08;}`;
 
-// world.dat is gzip: 4 bytes with the length of the JSON part, the JSON, then the raw geometry
-async function loadWorld(url, on) {
-  const r = await fetch(url);
-  if (!r.ok || !r.body) throw Error("3D data: " + r.status);
-  const total = +(r.headers.get("content-length") || 0) || 1.2e6;
-  let n = 0;
-  const count = new TransformStream({
-    transform(c, k) {
-      n += c.length;
-      on(clamp(n / total));
-      k.enqueue(c);
-    },
-  });
-  const buf = await new Response(r.body.pipeThrough(count).pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
-  const len = new DataView(buf).getUint32(0, true);
-  return { data: JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, len))), bin: buf.slice(4 + len) };
-}
-const texture = async (url, r) => {
-  const b = await (await fetch(url)).blob(),
-    im = new Image(),
+const texture = async (name, b, r) => {
+  const im = new Image(),
     u = URL.createObjectURL(b);
   await new Promise((ok, no) => {
     im.onload = ok;
-    im.onerror = () => no(Error("picture " + url));
+    im.onerror = () => no(Error("picture " + name));
     im.src = u;
   });
   const t = new THREE.Texture(im);
@@ -63,27 +45,15 @@ export async function mount(o) {
   r.toneMappingExposure = 1.05;
   r.shadowMap.enabled = false;
   const prog = (p) => o.onProgress && o.onProgress(p);
-  const { data, bin } = await loadWorld("/3d/world.dat", (p) => prog(p * 0.8));
   const T = {};
-  let k = 0;
-  const FILES = {
-      sky: "sky.jpg",
-      logo_n: "logo.webp",
-      info_n: "info.webp",
-      mark_n: "mark.webp",
-      plate_w: "plate-front.webp",
-      plate_y: "plate-rear.webp",
-    },
-    names = Object.keys(FILES);
-  await Promise.all(
-    names.map(async (n) => {
-      T[n] = await texture("/3d/" + FILES[n], r);
-      prog(0.8 + (0.15 * ++k) / names.length);
-    }),
-  );
+  const [data] = await Promise.all([
+    o.files.world,
+    o.files.pictures.then((all) =>
+      Promise.all(Object.entries(all).map(async ([n, blob]) => (T[n] = await texture(n, blob, r)))),
+    ),
+  ]);
   // ---- light from the sky
-  const [eo, ew, eh] = data.env,
-    px = new Uint8Array(bin, eo, ew * eh * 4),
+  const { width: ew, height: eh, pixels: px } = data.light,
     hf = new Uint16Array(ew * eh * 4);
   for (let i = 0; i < ew * eh; i++) {
     const e = 2 ** (px[i * 4 + 3] - 128) / 255;
@@ -167,12 +137,10 @@ export async function mount(o) {
   };
   const geo = (p) => {
     const g = new THREE.BufferGeometry();
-    g.setAttribute("position", new THREE.BufferAttribute(new Uint16Array(bin, p.p, p.n * 4), 4, true));
-    g.setAttribute("normal", new THREE.BufferAttribute(new Int8Array(bin, p.q, p.n * 4), 4, true));
-    if (p.u !== undefined) g.setAttribute("uv", new THREE.BufferAttribute(new Uint16Array(bin, p.u, p.n * 2), 2, true));
-    g.setIndex(
-      new THREE.BufferAttribute(p.w ? new Uint32Array(bin, p.i, p.t * 3) : new Uint16Array(bin, p.i, p.t * 3), 1),
-    );
+    g.setAttribute("position", new THREE.BufferAttribute(p.positions, 4, true));
+    g.setAttribute("normal", new THREE.BufferAttribute(p.normals, 4, true));
+    if (p.uvs) g.setAttribute("uv", new THREE.BufferAttribute(p.uvs, 2, true));
+    g.setIndex(new THREE.BufferAttribute(p.n < 65536 ? new Uint16Array(p.faces) : p.faces, 1));
     // quantised to a box: normals must not be skewed, so scale is uniform and lives on the mesh
     g.boundingSphere = new THREE.Sphere(new V3(0.5, 0.5, 0.5), 0.9);
     return g;
@@ -180,8 +148,8 @@ export async function mount(o) {
   // the small and large vans are the long van, reshaped with two lookup tables (length and height)
   const warped = (p, w) => {
     const n = p.n,
-      a = new Uint16Array(bin, p.p, n * 4),
-      c = new Int8Array(bin, p.q, n * 4),
+      a = p.positions,
+      c = p.normals,
       P = new Float32Array(n * 3),
       N = new Float32Array(n * 3),
       at = (t, o, d, v) => {
@@ -212,10 +180,8 @@ export async function mount(o) {
     g.computeBoundingSphere();
     return g;
   };
-  const build = (name) => {
-    const d = data.models[name],
-      V = data.models.van,
-      g = new THREE.Group(),
+  const build = (d, g = new THREE.Group()) => {
+    const V = data.models.van,
       wheels = [];
     const mesh = (par, p, gm) => {
       const e = new THREE.Mesh(gm || p.g || (p.g = geo(p)), M[p.m]);
@@ -249,13 +215,18 @@ export async function mount(o) {
     g.userData.wheels = wheels;
     return g;
   };
-  const van = build("van"),
-    small_ = build("small"),
-    large = build("large"),
-    luton = build("luton"),
+  const van = build(data.models.van),
+    small_ = build(data.models.small),
+    large = build(data.models.large),
+    // empty until its own file arrives, see the end of mount()
+    luton = new THREE.Group(),
+    lutonBody = new THREE.Group(),
     all = [van, small_, large, luton];
   const fleet = { small: small_, large, van, luton },
     SIZE = { small: [4.45, 1.85, 1.85], large: [5.93, 2.05, 2.72], van: [7.37, 2.02, 2.72], luton: [6.83, 2.14, 3.26] };
+  luton.userData.wheels = [];
+  lutonBody.visible = false;
+  luton.add(lutonBody);
   // ---- road world
   const W = new THREE.Scene();
   W.environment = envDawn;
@@ -461,7 +432,7 @@ float fog=1.-exp(-pow(D/210.,1.6));vec3 fc=mix(skyc*1.1,vec3(.004,.008,.018),dim
   const lamps = [
     ...glow(van, -0.02, 0.965, 0.74, 1.45),
     ...glow(large, -0.02, 0.965, 0.74, 1.45),
-    ...glow(luton, -0.02, 0.965, 0.74, 1.45),
+    ...glow(lutonBody, -0.02, 0.965, 0.74, 1.45),
     ...glow(small_, -0.02, 0.858, 0.66, 1.25),
   ];
   // cartons and pallets for the service scenes
@@ -652,7 +623,7 @@ float fog=1.-exp(-pow(D/210.,1.6));vec3 fc=mix(skyc*1.1,vec3(.004,.008,.018),dim
     curve = null,
     pair = null;
   const mini = new THREE.Group(),
-    mv = build("van"),
+    mv = build(data.models.van),
     mw = P({ color: "#f2f4f7", roughness: 0.35, clearcoat: 1, emissive: "#8a93a0", emissiveIntensity: 0.35 });
   mv.traverse((e) => {
     if (e.material === M.paint) e.material = mw;
@@ -791,7 +762,7 @@ float fog=1.-exp(-pow(D/210.,1.6));vec3 fc=mix(skyc*1.1,vec3(.004,.008,.018),dim
     by = scroll.byName;
   const st = {
     show: o.van || "van",
-    shown: o.van || "van",
+    shown: !o.van || o.van === "luton" ? "van" : o.van,
     swap: 1,
     spin: -0.62,
     spinV: 0,
@@ -905,7 +876,8 @@ float fog=1.-exp(-pow(D/210.,1.6));vec3 fc=mix(skyc*1.1,vec3(.004,.008,.018),dim
       tr = 0.1 + 0.9 * Math.max(1 - inn, out);
       sp = 18 + 22 * Math.max(1 - inn, out);
       if (i === 0) {
-        place(luton, "luton", x, 0, U.v0);
+        if (lutonBody.visible) place(luton, "luton", x, 0, U.v0);
+        else place(van, "van", x, 0, U.v0);
         U.lamp.value.set(x - 0.1, 0, 0, 1);
         const t = ss(0, 1, f);
         c = m
@@ -948,7 +920,7 @@ float fog=1.-exp(-pow(D/210.,1.6));vec3 fc=mix(skyc*1.1,vec3(.004,.008,.018),dim
       } else {
         const t = ss(0, 1, f);
         place(van, "van", -2 + x * 0.4, 0, U.v0);
-        place(luton, "luton", 2.4 + x * 0.7, -3.75, U.v1);
+        if (lutonBody.visible) place(luton, "luton", 2.4 + x * 0.7, -3.75, U.v1);
         place(small_, "small", -5.4 + x * 0.7, -3.75, U.v3);
         place(large, "large", -1.4 + x, -7.5, U.v2);
         U.lamp.value.set(-2.1 + x * 0.4, 0, 0, 1);
@@ -966,7 +938,7 @@ float fog=1.-exp(-pow(D/210.,1.6));vec3 fc=mix(skyc*1.1,vec3(.004,.008,.018),dim
       sp = 0;
       rail.visible = hills.visible = false;
       const p = by.showroom.progress;
-      if (st.show !== st.shown) {
+      if (st.show !== st.shown && (st.show !== "luton" || lutonBody.visible)) {
         st.swap -= dt * 3;
         if (st.swap <= 0) {
           st.shown = st.show;
@@ -1174,6 +1146,15 @@ float fog=1.-exp(-pow(D/210.,1.6));vec3 fc=mix(skyc*1.1,vec3(.004,.008,.018),dim
   hide();
   van.visible = true;
   prog(1);
+  o.files.luton().then(
+    (d) => {
+      if (dead) return;
+      build(d, lutonBody);
+      luton.userData.wheels = lutonBody.userData.wheels;
+      lutonBody.visible = true;
+    },
+    (error) => console.warn("The Luton van could not load.", error),
+  );
   raf = win.requestAnimationFrame((t) => {
     last = t;
     frame(t);

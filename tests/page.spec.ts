@@ -112,7 +112,7 @@ test("the 3D starts, and its motion can be paused", async ({ page }) => {
 });
 
 test("the words still work if the 3D cannot load", async ({ page }) => {
-  await page.route("**/3d/world.dat", (route) => route.abort());
+  await page.route("**/3d/scene.dat", (route) => route.abort());
   await page.goto("/?3d");
   await page.keyboard.press("ArrowDown");
   await page.evaluate(() => document.querySelector("#services")?.scrollIntoView());

@@ -95,18 +95,24 @@ export function Experience({ children }: { children: React.ReactNode }) {
       if (ended || !canDraw3d()) return;
       setPhase("loading");
       try {
-        const { mount } = await import("@/three/engine");
+        const showProgress = (share: number) => {
+          if (progress.current) progress.current.style.transform = `scaleX(${share})`;
+        };
+        // The files start downloading at the same time as the 3D code, not after it.
+        const [{ mount }, files] = await Promise.all([
+          import("@/three/engine"),
+          import("@/three/files").then(({ fetchFiles }) => fetchFiles(showProgress)),
+        ]);
         if (ended) return;
         const started = await mount({
           root: rootElement,
           canvas: canvasElement,
           scroll,
+          files,
           measured,
           van: latest.current.van,
           paused: latest.current.paused,
-          onProgress: (share) => {
-            if (progress.current) progress.current.style.transform = `scaleX(${share})`;
-          },
+          onProgress: showProgress,
           onRoute: setExampleRoute,
         });
         if (ended) return started.destroy();
@@ -177,8 +183,16 @@ export function Experience({ children }: { children: React.ReactNode }) {
         <MotionConfig reducedMotion="user">
           <div ref={root} data-phase={phase} className="relative bg-night">
             {phase === "loading" && (
-              <div aria-hidden="true" className="fixed inset-x-0 top-0 z-50 h-[3px]">
-                <div ref={progress} className="h-full origin-left scale-x-0 bg-orange" />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none fixed right-20 bottom-6 z-40 h-11 w-40 overflow-hidden rounded-[4px] bg-night/85 text-center text-[14px] leading-[41px] font-semibold text-white max-[820px]:bottom-[92px]"
+              >
+                <p>Loading 3D view</p>
+                <div
+                  ref={progress}
+                  style={{ transform: "scaleX(0)" }}
+                  className="h-[3px] origin-left bg-orange transition-transform"
+                />
               </div>
             )}
             <div className="scene-layer z-0" aria-hidden="true">
